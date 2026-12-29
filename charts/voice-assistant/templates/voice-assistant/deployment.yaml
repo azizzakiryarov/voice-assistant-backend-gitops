@@ -10,6 +10,9 @@ metadata:
   namespace: voice-assistant
 spec:
   replicas: 1
+  # The old version cannot read text that the new one has encrypted, so they must never run together.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: voice-assistant
@@ -58,6 +61,11 @@ spec:
                 secretKeyRef:
                   name: google-calender-secret
                   key: client-secret
+            - name: DATA_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: data-encryption-secret
+                  key: key
             - name: WHISPER_BASE_URL
               value: http://whisper:9000
             - name: APP_FRONTEND_URL

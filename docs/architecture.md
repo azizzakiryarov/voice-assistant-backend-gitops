@@ -99,4 +99,6 @@ in Google or in the local todo/meeting tables until the user approves a draft.
 - OCR runs locally in the backend container; the image is not sent to Ollama.
 - Every todo, meeting, OAuth token, and form scan is associated with the signed-in
   application user.
-- Kubernetes Secrets hold database credentials and Google OAuth client values.
+- Kubernetes Secrets hold database credentials, Google OAuth client values and the key that
+  encrypts the user's text in the database (`data-encryption-secret`). The text cannot be read
+  without that key, so a copy is kept outside the server.
